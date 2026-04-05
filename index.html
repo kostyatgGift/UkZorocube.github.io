@@ -1,160 +1,221 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZoroCube — Майнкрафт Сервер</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>ZoroCube — Minecraft Server</title>
+    <link href="https://fonts.cdnfonts.com/css/minecraft-ia" rel="stylesheet">
     <style>
-        /* Основні стилі */
+        :root {
+            --mc-gray: #313131;
+            --mc-button: #5a5a5a;
+            --mc-border-light: #8b8b8b;
+            --mc-border-dark: #000000;
+            --mc-green: #3fb33f;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle, #1e1e2f 0%, #0f0f1a 100%);
+            font-family: 'Minecraftia', sans-serif;
+            /* Фонове зображення (можна замінити на скріншот сервера) */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://minecraft.net/static/theme/img/background/panorama-3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: #fff;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             min-height: 100vh;
-            text-align: center;
+        }
+
+        /* Перемикач мови */
+        .lang-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: var(--mc-button);
+            border: 2px solid var(--mc-border-dark);
+            color: white;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: 'Minecraftia', sans-serif;
+            font-size: 0.8rem;
+            box-shadow: inset -2px -2px var(--mc-gray), inset 2px 2px var(--mc-border-light);
+        }
+
+        .lang-btn:hover {
+            background: #7a7a7a;
+        }
+
+        .lang-btn.active {
+            color: #ffff55;
+            border-color: #ffff55;
         }
 
         /* Контейнер */
         .container {
-            max-width: 800px;
+            margin-top: 10vh;
+            max-width: 900px;
+            text-align: center;
             padding: 20px;
         }
 
-        h1 {
-            font-size: 4rem;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            background: linear-gradient(45deg, #00dbde, #fc00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 10px rgba(0, 219, 222, 0.5));
+        .logo {
+            font-size: 3.5rem;
+            text-shadow: 4px 4px 0px #3f3f3f;
+            margin-bottom: 5px;
+            color: #fff;
         }
 
-        .ip-box {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 15px 30px;
-            border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 1.2rem;
+        .sub-logo {
+            color: #ffff55;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        /* IP блок */
+        .ip-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 4px solid var(--mc-border-light);
+            padding: 20px;
             margin-bottom: 40px;
             display: inline-block;
             cursor: pointer;
-            transition: 0.3s;
         }
 
-        .ip-box:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: scale(1.05);
+        .ip-card:hover {
+            border-color: #fff;
         }
 
-        .ip-box b {
-            color: #00dbde;
-        }
+        .ip-title { font-size: 0.9rem; color: #aaa; margin-bottom: 5px; }
+        .ip-address { font-size: 1.5rem; color: var(--mc-green); }
 
-        /* Кнопки */
-        .btn-container {
+        /* Майнкрафт Кнопки */
+        .menu {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
             width: 100%;
+            max-width: 600px;
         }
 
-        .btn {
+        .mc-button {
+            background: var(--mc-button);
+            border: 3px solid var(--mc-border-dark);
+            box-shadow: inset -4px -4px var(--mc-gray), inset 4px 4px var(--mc-border-light);
+            color: #e0e0e0;
+            padding: 15px;
             text-decoration: none;
-            padding: 20px;
-            border-radius: 15px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
+            font-size: 1rem;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            justify-content: center;
+            transition: all 0.1s;
         }
 
-        .btn span {
-            font-size: 0.8rem;
-            opacity: 0.7;
-            margin-top: 5px;
-            font-weight: 400;
+        .mc-button:hover {
+            background: #7a7a7a;
+            color: #ffff55;
+            box-shadow: inset -4px -4px #404040, inset 4px 4px #9e9e9e;
         }
 
-        /* Стилі для різних кнопок */
-        .btn-shop {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            color: #333;
+        .mc-button:active {
+            box-shadow: inset 4px 4px var(--mc-gray), inset -4px -4px var(--mc-border-light);
+            transform: translateY(2px);
         }
 
-        .btn-tg {
-            background: #229ED9;
-            color: white;
-        }
-
-        .btn-chat {
-            background: #34b7f1;
-            color: white;
-        }
-
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-            filter: brightness(1.1);
-        }
+        .full-width { grid-column: span 2; }
 
         footer {
-            margin-top: 50px;
-            font-size: 0.9rem;
-            opacity: 0.5;
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.7rem;
+            color: #888;
         }
     </style>
 </head>
 <body>
 
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('ua')">UA</button>
+    </div>
+
     <div class="container">
-        <h1>ZoroCube</h1>
-        <p>Поринай у гру на найкращому сервері виживання!</p>
+        <h1 class="logo">ZoroCube</h1>
+        <span class="sub-logo" id="text-subtitle">Лучшее выживание в Minecraft!</span>
 
-        <div class="ip-box" onclick="copyIP()">
-            IP: <b id="server-ip">mc.zorocube.fun</b>
+        <div class="ip-card" onclick="copyIP()">
+            <div class="ip-title" id="text-clickcopy">Нажми, чтобы скопировать IP</div>
+            <div class="ip-address">mc.zorocube.fun</div>
         </div>
 
-        <div class="btn-container">
-            <a href="https://www.zorocube.xyz" class="btn btn-shop" target="_blank">
-                🛒 МАГАЗИН
-                <span>Купити донат та ресурси</span>
-            </a>
-            
-            <a href="https://t.me/zorocube_news" class="btn btn-tg" target="_blank">
-                📢 НОВИНИ
-                <span>Офіційний канал</span>
-            </a>
-
-            <a href="https://t.me/CHAT_ZOROCUBE" class="btn btn-chat" target="_blank">
-                💬 НАШ ЧАТ
-                <span>Спільнота гравців</span>
-            </a>
-        </div>
+        <nav class="menu">
+            <a href="https://www.zorocube.xyz" class="mc-button full-width" id="text-shop">🛒 МАГАЗИН ДОНАТА</a>
+            <a href="https://t.me/zorocube_news" class="mc-button" id="text-news">📢 НОВОСТИ</a>
+            <a href="https://t.me/CHAT_ZOROCUBE" class="mc-button" id="text-chat">💬 НАШ ЧАТ</a>
+        </nav>
     </div>
 
     <footer>
-        &copy; 2026 ZoroCube Network. Всі права захищені.
+        &copy; 2026 ZoroCube Network. <span id="text-footer">Все права защищены.</span>
     </footer>
 
     <script>
+        const translations = {
+            ru: {
+                subtitle: "Лучшее выживание в Minecraft!",
+                clickcopy: "Нажми, чтобы скопировать IP",
+                shop: "🛒 МАГАЗИН ДОНАТА",
+                news: "📢 НОВОСТИ",
+                chat: "💬 НАШ ЧАТ",
+                footer: "Все права защищены.",
+                copied: "IP скопирован: "
+            },
+            ua: {
+                subtitle: "Найкраще виживання в Minecraft!",
+                clickcopy: "Натисни, щоб скопіювати IP",
+                shop: "🛒 МАГАЗИН ДОНАТУ",
+                news: "📢 НОВИНИ",
+                chat: "💬 НАШ ЧАТ",
+                footer: "Всі права захищені.",
+                copied: "IP скопійовано: "
+            }
+        };
+
+        function setLang(lang) {
+            // Оновлення тексту
+            document.getElementById('text-subtitle').innerText = translations[lang].subtitle;
+            document.getElementById('text-clickcopy').innerText = translations[lang].clickcopy;
+            document.getElementById('text-shop').innerText = translations[lang].shop;
+            document.getElementById('text-news').innerText = translations[lang].news;
+            document.getElementById('text-chat').innerText = translations[lang].chat;
+            document.getElementById('text-footer').innerText = translations[lang].footer;
+
+            // Оновлення активної кнопки
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase() === lang) btn.classList.add('active');
+            });
+
+            window.currentLang = lang;
+        }
+
+        window.currentLang = 'ru';
+
         function copyIP() {
-            const ip = document.getElementById('server-ip').innerText;
+            const ip = "mc.zorocube.fun";
             navigator.clipboard.writeText(ip);
-            alert('IP скопійовано: ' + ip);
+            alert(translations[window.currentLang].copied + ip);
         }
     </script>
-
 </body>
 </html>
